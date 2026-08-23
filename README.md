@@ -1,55 +1,47 @@
 # Task Manager
 
-A full-stack task management web application built with Flask that supports authenticated users, guest sessions, and persistent task ownership.
+A full-stack task management web app with session-based authentication and strict per-user data isolation.
 
-# Features
-User authentication (register, login, logout)
+**[Live demo →](https://task-manager-atil.onrender.com/)**
 
-Guest task creation with automatic ownership transfer on signup/login
+---
 
-Per-user task ownership and access control
+## What it does
 
-Create, edit, complete, and delete tasks
+- **User accounts** — register, log in, log out, with sessions backed by a relational schema
+- **Full CRUD on tasks** — create, read, update, complete, delete
+- **Per-user isolation** — foreign-key constraints guarantee no user can read or modify another user's tasks
+- **Server-rendered UI** — Jinja2 templates, responsive, no frontend build step
 
-Search, filter, and sort tasks
+## Stack
 
-SQLite database with enforced constraints and migrations
+`Python` · `Flask` · `SQLite` · `Jinja2` · `Gunicorn` · deployed on `Render`
 
-Production deployment using WSGI
+Structured as Flask MVC with RESTful routes.
 
-# Tech Stack
-Backend: Python, Flask
+---
 
-Database: SQLite
+## Things I learned building it
 
-Frontend: HTML, CSS, Jinja2 templates
+**Authorization is not authentication.** The first version checked that you were logged in, then loaded whatever task ID was in the URL — so any logged-in user could read any other user's tasks by changing a number. Every query now filters on the owning user, enforced by foreign-key constraints at the schema level rather than trusted at the route level. Getting burned by this once is a good way to learn that access control belongs in the data layer.
 
-Auth & Security: Werkzeug password hashing, session management
+**Local success means nothing.** The app ran fine locally and failed immediately on Render — Python's import resolution differs under a WSGI server versus the dev server. Fixing it meant restructuring the package layout properly. The gap between "works on my machine" and "works in production" is mostly this kind of thing.
 
-Deployment: WSGI, Render
+---
 
-Tooling: Git, GitHub Actions (sanity import checks)
-
-## Screenshots
-
-### Home
-![Home](Project/static/images/home.png)
-
-### Login
-![Login](Project/static/images/login.png)
-
-### Tasks
-![Tasks](Project/static/images/tasks.png)
-
-# Setup
+## Running locally
 
 ```bash
-git clone https://github.com/josephshinkle/task-manager.git
+git clone https://github.com/josephshinkle/task-manager
 cd task-manager
-
-python -m venv .venv
-source .venv/bin/activate   # Mac/Linux
-# .\.venv\Scripts\activate  # Windows
-
+python -m venv venv
+source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-python -m Project.app
+flask run
+```
+
+Visit `http://localhost:5000`.
+
+---
+
+Built by **Joseph Shinkle** — [LinkedIn](https://www.linkedin.com/in/josephshinkle) · [GitHub](https://github.com/josephshinkle)
