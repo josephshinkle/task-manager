@@ -2,8 +2,6 @@
 
 A full-stack task management web app with session-based authentication and strict per-user data isolation.
 
-**[Live demo →](https://task-manager-atil.onrender.com/)**
-
 ---
 
 ## What it does
@@ -15,7 +13,7 @@ A full-stack task management web app with session-based authentication and stric
 
 ## Stack
 
-`Python` · `Flask` · `SQLite` · `Jinja2` · `Gunicorn` · deployed on `Render`
+`Python` · `Flask` · `SQLite` · `Jinja2` · `Gunicorn` · previously deployed on `Render`
 
 Structured as Flask MVC with RESTful routes.
 
@@ -37,6 +35,7 @@ cd task-manager
 python -m venv venv
 source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+python -c "import secrets; print('SECRET_KEY=' + secrets.token_hex(32))" > .env
 flask run
 ```
 

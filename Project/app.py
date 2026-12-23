@@ -14,7 +14,7 @@ from functools import wraps
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "dev-fallback-only")
+app.secret_key = os.environ["SECRET_KEY"]  # no fallback: a public default key lets anyone forge logins
 
 # Auth Owners
 def current_user_id():
